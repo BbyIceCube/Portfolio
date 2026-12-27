@@ -1,0 +1,20 @@
+# .gitignore — Prevent secrets, local caches, and OS metadata from being committed.
+
+# Environment files & local secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python bytecode caches (e.g. inside .agents/skills/*/scripts/__pycache__/)
+__pycache__/
+*.py[cod]
+
+# Local editor & OS artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.swp
+*~

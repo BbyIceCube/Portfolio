@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<!--
+  index.html — Redesigned Apple iOS / Bento Grid portfolio for Wai Yan Hein.
+  Semantic HTML landmarks keep navigation, screen readers, and SEO clean.
+  All unknown values from Prompt.md are marked with [square brackets] so you
+  can search for "[" to find every remaining placeholder.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Theme scheme hint + tiny inline script to prevent a flash of the wrong theme on load -->
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const storedScheme = localStorage.getItem("color-scheme");
+      if (storedScheme === "light" || storedScheme === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = storedScheme;
+      }
+    } catch {
+      // Blocked storage should never break rendering; stay on system preference.
+    }
+  </script>
+
+  <title>Wai Yan Hein — Computer Science Student &amp; Software Developer</title>
+  <meta name="description" content="Personal portfolio of Wai Yan Hein, a Computer Science student and software developer building clean mobile apps with Flutter, web interfaces, and AI workflows.">
+  <link rel="canonical" href="[Custom domain URL: add later]">
+
+  <!-- Open Graph & Twitter Card metadata for clean link previews -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Wai Yan Hein — Software Developer Portfolio">
+  <meta property="og:description" content="Computer Science student &amp; software developer building clean mobile apps, web interfaces, and AI workflows.">
+  <meta property="og:url" content="[Custom domain URL: add later]">
+  <meta property="og:image" content="[Open Graph preview image: add later]">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Wai Yan Hein — Software Developer Portfolio">
+  <meta name="twitter:description" content="Computer Science student &amp; software developer building clean mobile apps, web interfaces, and AI workflows.">
+  <meta name="twitter:image" content="[Open Graph preview image: add later]">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+
+  <!-- Preconnect to Google Fonts to reduce first-paint font latency -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Design system and responsive stylesheets (order matters: tokens → base → layout → components) -->
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css?v=3">
+
+  <!-- Structured data so search engines understand who this portfolio represents -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Wai Yan Hein",
+      "jobTitle": "Computer Science Student & Software Development Intern",
+      "email": "mailto:waiyanhein8140@gmail.com",
+      "url": "[Custom domain URL: add later]",
+      "sameAs": [
+        "https://github.com/BbyIceCube",
+        "https://www.tiktok.com/@bbyice_cube",
+        "https://t.me/bbyicecube"
+      ]
+    }
+  </script>
+
+  <!-- [GoatCounter analytics script: add later] -->
+  <!--
+    When you create a free GoatCounter account, uncomment and replace YOURCODE:
+    <script data-goatcounter="https://YOURCODE.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
+  -->
+</head>
+<body>
+  <!-- Keyboard users can jump straight past the floating navigation pill -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Floating frosted-glass pill navigation -->
+  <header class="site-header">
+    <div class="header-pill">
+      <a class="brand-link" href="#hero" aria-label="Wai Yan Hein — Back to top">
+        <span class="brand-mark" aria-hidden="true">WY</span>
+        <span class="brand-name">Wai Yan Hein</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <ul id="nav-menu" class="nav-list">
+          <li><a class="nav-link" href="#about">About</a></li>
+          <li><a class="nav-link" href="#projects">Projects</a></li>
+          <li><a class="nav-link" href="#skills">Skills</a></li>
+          <li><a class="nav-link" href="#content">Content</a></li>
+          <li><a class="nav-link" href="#resume">Résumé</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Two-state theme toggle: CSS controls icon/label visibility so it stays accurate even without JS -->
+        <button type="button" id="theme-toggle" class="icon-button theme-toggle">
+          <svg class="icon-svg icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <span class="visually-hidden label-to-light">Switch to light mode</span>
+          <svg class="icon-svg icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+          <span class="visually-hidden label-to-dark">Switch to dark mode</span>
+        </button>
+
+        <button type="button" id="menu-toggle" class="icon-button menu-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open navigation menu">
+          <svg class="icon-svg icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg class="icon-svg icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. Editorial Centered Hero + Quick Metrics Bento Strip -->
+    <section id="hero" class="section hero-section" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <p class="eyebrow-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          Computer Science Student &amp; Software Intern
+        </p>
+
+        <h1 id="hero-title" class="hero-title">Wai Yan Hein</h1>
+
+        <p class="hero-tagline">
+          Computer Science student &amp; software developer building clean mobile apps, web interfaces, and AI workflows.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">
+            Get in Touch
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </a>
+          <a class="btn btn-secondary" href="#projects">View Projects</a>
+        </div>
+
+        <dl class="hero-metrics" aria-label="Portfolio overview">
+          <div class="metric-tile">
+            <dt class="metric-label">Coding Experience</dt>
+            <dd class="metric-value">~2 Years</dd>
+          </div>
+          <div class="metric-tile">
+            <dt class="metric-label">Core Stack</dt>
+            <dd class="metric-value">Flutter · C++ · Web</dd>
+          </div>
+          <div class="metric-tile">
+            <dt class="metric-label">Focus Areas</dt>
+            <dd class="metric-value">Apps &amp; AI</dd>
+          </div>
+          <div class="metric-tile">
+            <dt class="metric-label">Availability</dt>
+            <dd class="metric-value">Open to Work</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 2. Asymmetric 12-Column About Bento Grid -->
+    <section id="about" class="section reveal" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">About</p>
+          <h2 id="about-heading" class="section-title">Thoughtful software, built simply</h2>
+        </div>
+
+        <div class="about-bento">
+          <article class="bento-card about-bio-tile">
+            <p class="about-lead">
+              I am a Computer Science student with a strong passion for software development and practical problem-solving.
+            </p>
+            <p>
+              I have hands-on experience building responsive web interfaces with HTML, CSS, and JavaScript, as well as cross-platform mobile applications with Flutter—including working with APIs and databases to turn ideas into dependable everyday tools.
+            </p>
+            <p>
+              I am continuously expanding my skills in software engineering, AI automation, and modern agentic development technologies so I can build faster, cleaner, and more helpful solutions.
+            </p>
+          </article>
+
+          <figure class="bento-card about-portrait-tile">
+            <!-- [Profile photo: add later] — Replace this placeholder block with:
+                 <img src="./assets/profile.webp" alt="Portrait of Wai Yan Hein" width="480" height="480" loading="lazy"> -->
+            <div class="portrait-placeholder" role="img" aria-label="Placeholder for profile photo of Wai Yan Hein">
+              <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 21a8 8 0 0 0-16 0"></path>
+                <circle cx="12" cy="8" r="5"></circle>
+              </svg>
+              <span class="placeholder-label">[Profile photo: add later]</span>
+            </div>
+            <figcaption class="portrait-caption">
+              <span>Wai Yan Hein</span>
+              <span>CS Major</span>
+            </figcaption>
+          </figure>
+
+          <article class="bento-card bento-card-interactive about-widget-tile about-explore-tile">
+            <div class="widget-head">
+              <h3 class="card-title">What I&rsquo;m Exploring</h3>
+              <span class="icon-badge is-indigo" aria-hidden="true">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"></path>
+                </svg>
+              </span>
+            </div>
+            <p class="card-muted">Combining solid CS fundamentals with modern automation and prompt-driven engineering.</p>
+            <ul class="chip-list">
+              <li class="chip">Software Engineering</li>
+              <li class="chip">AI Automation</li>
+              <li class="chip">Agentic Workflows</li>
+            </ul>
+          </article>
+
+          <article class="bento-card bento-card-interactive about-widget-tile about-status-tile">
+            <div class="widget-head">
+              <h3 class="card-title">Open Opportunities</h3>
+              <span class="status-badge">
+                <span class="status-dot" aria-hidden="true"></span>
+                Available
+              </span>
+            </div>
+            <p class="card-muted">Looking to contribute to real-world products, learn with great teams, and deliver high-quality work.</p>
+            <ul class="chip-list">
+              <li class="chip">Freelance Clients</li>
+              <li class="chip">Internships</li>
+              <li class="chip">Junior Developer Roles</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Projects Section (Featured Device Spotlight + Bento Grid) -->
+    <section id="projects" class="section reveal" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Projects</p>
+          <h2 id="projects-heading" class="section-title">Selected work</h2>
+        </div>
+
+        <div id="projects-grid" class="projects-stack"></div>
+        <noscript>
+          <p class="bento-card fallback-note">Enable JavaScript to load the project gallery, or view my repositories on <a href="https://github.com/BbyIceCube" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <!-- 4. Skills / Tools Section (Control-Center Bento Tiles) -->
+    <section id="skills" class="section reveal" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Skills &amp; Tools</p>
+          <h2 id="skills-heading" class="section-title">What I build with</h2>
+          <p class="section-subtitle">From low-level C++ and microcontrollers to cross-platform mobile apps and AI-assisted workflows.</p>
+        </div>
+
+        <div id="skills-grid" class="skills-grid"></div>
+        <noscript>
+          <p class="bento-card fallback-note">Languages: C/C++, Python (basic), HTML, CSS, JavaScript. Mobile &amp; Embedded: Flutter, Arduino, ESP. Automation &amp; AI Tools: n8n, Antigravity, Codex.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <!-- 5. Content Section (YouTube Facades + TikTok Creator Card) -->
+    <section id="content" class="section reveal" aria-labelledby="content-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Content</p>
+          <h2 id="content-heading" class="section-title">Videos &amp; short clips</h2>
+          <p class="section-subtitle">Tutorials, dev logs, and quick software experiments shared online.</p>
+        </div>
+
+        <div id="content-grid" class="content-grid">
+          <div id="youtube-grid" class="youtube-grid"></div>
+
+          <article class="bento-card bento-card-interactive tiktok-card">
+            <span class="icon-badge is-blue" aria-hidden="true">
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+              </svg>
+            </span>
+            <h3 class="card-title">TikTok Channel</h3>
+            <p class="tiktok-handle">@bbyice_cube</p>
+            <p class="card-muted">Short-form tech, coding tips, and AI workflow clips.</p>
+            <a class="btn btn-secondary tiktok-link" href="https://www.tiktok.com/@bbyice_cube" target="_blank" rel="noopener noreferrer">
+              Visit Channel
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7"></path>
+                <path d="M7 7h10v10"></path>
+              </svg>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Résumé Banner -->
+    <section id="resume" class="section reveal" aria-labelledby="resume-heading">
+      <div class="container">
+        <div class="bento-card resume-banner">
+          <div class="resume-main">
+            <p class="section-kicker">Résumé</p>
+            <h2 id="resume-heading" class="section-title">Ready for your next team</h2>
+            <p class="card-muted">
+              A concise PDF overview of my coursework, technical stack, projects, and internship experience.
+            </p>
+            <ul class="resume-meta" aria-label="Résumé details">
+              <li class="chip">PDF Format</li>
+              <li class="chip">Computer Science Major</li>
+              <li class="chip">Flutter &amp; C++</li>
+            </ul>
+          </div>
+          <div class="resume-action">
+            <!-- [Résumé PDF file: add later] — Replace the placeholder span below with:
+                 <a class="btn btn-primary" href="./assets/wai-yan-hein-resume.pdf" download>Download Résumé (PDF)</a> -->
+            <span class="placeholder-pill">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+              </svg>
+              [Résumé PDF file: add later]
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Contact Studio (Netlify Form + iOS Grouped Inset List) -->
+    <section id="contact" class="section reveal" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Contact</p>
+          <h2 id="contact-heading" class="section-title">Let&rsquo;s build something together</h2>
+          <p class="section-subtitle">Have a project, internship, or junior role in mind? Send a message or reach out directly.</p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Netlify Forms works natively on free Netlify static hosting with zero backend code.
+               For server-side spam enforcement, enable Akismet or reCAPTCHA in Netlify Dashboard -> Site -> Forms. -->
+          <form id="contact-form" class="bento-card contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+            <input type="hidden" name="form-name" value="contact">
+            <p class="visually-hidden">
+              <label for="bot-field">Leave this field empty</label>
+              <input id="bot-field" name="bot-field" tabindex="-1" autocomplete="off">
+            </p>
+
+            <div class="form-field">
+              <label class="form-label" for="contact-name">
+                Name <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <input
+                class="form-input"
+                type="text"
+                id="contact-name"
+                name="name"
+                required
+                minlength="2"
+                maxlength="100"
+                autocomplete="name"
+                aria-invalid="false"
+                data-error="name-error"
+              >
+              <p id="name-error" class="field-error">
+                <svg class="error-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Error">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="8" x2="12" y2="12"></line>
+                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                Please enter your name (at least 2 characters).
+              </p>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="contact-email">
+                Email <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <span id="email-hint" class="field-hint">Format: you@example.com</span>
+              <input
+                class="form-input"
+                type="email"
+                id="contact-email"
+                name="email"
+                required
+                maxlength="254"
+                autocomplete="email"
+                aria-describedby="email-hint"
+                aria-invalid="false"
+                data-error="email-error"
+              >
+              <p id="email-error" class="field-error">
+                <svg class="error-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Error">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="8" x2="12" y2="12"></line>
+                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                Enter an email address in the format you@example.com.
+              </p>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="contact-message">
+                Message <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <textarea
+                class="form-input form-textarea"
+                id="contact-message"
+                name="message"
+                rows="5"
+                required
+                minlength="10"
+                maxlength="2000"
+                aria-invalid="false"
+                data-error="message-error"
+              ></textarea>
+              <p id="message-error" class="field-error">
+                <svg class="error-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Error">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="8" x2="12" y2="12"></line>
+                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                Please write a short message (at least 10 characters).
+              </p>
+            </div>
+
+            <button type="submit" id="submit-btn" class="btn btn-primary submit-btn">
+              <span class="submit-label">Send Message</span>
+            </button>
+
+            <div id="form-status" class="form-status" role="status" aria-live="polite" hidden></div>
+          </form>
+
+          <!-- iOS Settings-inspired grouped inset list -->
+          <div class="bento-card inset-group" aria-label="Direct contact links">
+            <div class="inset-row">
+              <a class="inset-row-link" href="mailto:waiyanhein8140@gmail.com">
+                <span class="icon-badge is-blue" aria-hidden="true">
+                  <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                </span>
+                <span class="inset-row-body">
+                  <span class="inset-row-label">Email</span>
+                  <span class="inset-row-value">waiyanhein8140@gmail.com</span>
+                </span>
+              </a>
+              <button type="button" id="copy-email-btn" class="copy-email-btn" data-email="waiyanhein8140@gmail.com" aria-label="Copy email address">
+                <svg class="icon-svg icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+                <svg class="icon-svg icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </button>
+            </div>
+
+            <div class="inset-row">
+              <a class="inset-row-link" href="https://t.me/bbyicecube" target="_blank" rel="noopener noreferrer">
+                <span class="icon-badge is-teal" aria-hidden="true">
+                  <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m22 2-7 20-4-9-9-4Z"></path>
+                    <path d="M22 2 11 13"></path>
+                  </svg>
+                </span>
+                <span class="inset-row-body">
+                  <span class="inset-row-label">Telegram</span>
+                  <span class="inset-row-value">@bbyicecube</span>
+                </span>
+                <svg class="row-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6"></path>
+                </svg>
+              </a>
+            </div>
+
+            <div class="inset-row">
+              <a class="inset-row-link" href="https://github.com/BbyIceCube" target="_blank" rel="noopener noreferrer">
+                <span class="icon-badge is-indigo" aria-hidden="true">
+                  <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                    <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                  </svg>
+                </span>
+                <span class="inset-row-body">
+                  <span class="inset-row-label">GitHub</span>
+                  <span class="inset-row-value">github.com/BbyIceCube</span>
+                </span>
+                <svg class="row-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6"></path>
+                </svg>
+              </a>
+            </div>
+
+            <div class="inset-row">
+              <a class="inset-row-link" href="https://www.tiktok.com/@bbyice_cube" target="_blank" rel="noopener noreferrer">
+                <span class="icon-badge is-blue" aria-hidden="true">
+                  <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+                  </svg>
+                </span>
+                <span class="inset-row-body">
+                  <span class="inset-row-label">TikTok</span>
+                  <span class="inset-row-value">@bbyice_cube</span>
+                </span>
+                <svg class="row-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6"></path>
+                </svg>
+              </a>
+            </div>
+
+            <!-- [LinkedIn URL: add later] — Wrap with <a class="inset-row-link" href="..."> once your URL is ready -->
+            <div class="inset-row">
+              <span class="icon-badge" aria-hidden="true">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect width="4" height="12" x="2" y="9"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+              </span>
+              <span class="inset-row-body">
+                <span class="inset-row-label">LinkedIn</span>
+                <span class="placeholder-text">[LinkedIn URL: add later]</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; <span id="current-year">2026</span> Wai Yan Hein. Built cleanly with HTML, CSS &amp; JavaScript.</p>
+      <div class="footer-links">
+        <a class="footer-link" href="https://github.com/BbyIceCube" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="footer-link" href="https://t.me/bbyicecube" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a class="footer-link" href="https://www.tiktok.com/@bbyice_cube" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a class="footer-link back-to-top" href="#hero">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Polite toast notification for actions such as copying the email address -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ES Module entry point; automatically deferred by browsers -->
+  <script type="module" src="./js/main.js?v=4"></script>
+</body>
+</html>

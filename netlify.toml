@@ -1,0 +1,33 @@
+# netlify.toml — Hosting security headers and access rules for Netlify deployment.
+#
+# 1. Blocks non-public workspace files (Prompt.md and .agents/) from being served.
+# 2. Applies strict HTTP security headers (CSP, clickjacking, MIME sniffing, referrer).
+
+[build]
+  publish = "."
+
+# Prevent internal prompts, agent rules, and local Python scripts from being publicly served.
+[[redirects]]
+  from = "/Prompt.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.agents/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+# Security headers applied to all published routes.
+# Note: The sha256 hash below authorizes only the tiny inline FOUC-prevention theme script
+# in index.html. If you enable GoatCounter later, add https://gc.zgo.at to script-src and
+# https://YOURCODE.goatcounter.com to connect-src.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-VZyxP2j/ZVBVCWgXgfh6Rj2kFULIUu3cJRzrLzupO7A='; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://i.ytimg.com data:; frame-src https://www.youtube-nocookie.com; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"

@@ -1,0 +1,6 @@
+# robots.txt — Allow search engines to index this portfolio
+User-agent: *
+Allow: /
+
+# [Custom domain URL: add later] — Replace with your live Netlify or custom domain URL
+Sitemap: [Custom domain URL: add later]/sitemap.xml

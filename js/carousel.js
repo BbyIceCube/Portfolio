@@ -2,16 +2,15 @@
  * carousel.js — Accessible horizontal scroll-snap carousel with touch & drag swiping.
  *
  * Uses native CSS Scroll Snap as the foundation so touch and trackpad swipes
- * feel instant and work even before script runs. Enhances with direct slide
- * markers, live screen captions, keyboard Left/Right navigation, polite
- * screen-reader announcements on scroll settle, and mouse drag-to-swipe.
+ * feel instant and work even before script runs. Supports optional external
+ * feature-step buttons that stay bidirectionally synced with the active slide.
  */
 
 function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-export function initCarousel(carouselEl) {
+export function initCarousel(carouselEl, { externalButtons = [] } = {}) {
   if (!carouselEl) return;
 
   const track = carouselEl.querySelector(".device-track");
@@ -33,6 +32,10 @@ export function initCarousel(carouselEl) {
     btn.addEventListener("click", () => scrollToSlide(index));
     markersNav?.appendChild(btn);
     return btn;
+  });
+
+  externalButtons.forEach((btn, index) => {
+    btn.addEventListener("click", () => scrollToSlide(index));
   });
 
   let activeIndex = -1;
@@ -58,7 +61,7 @@ export function initCarousel(carouselEl) {
     return bestIndex;
   }
 
-  function updateMarkersAndCaption(index) {
+  function syncIndicators(index) {
     if (index === activeIndex) return;
     activeIndex = index;
 
@@ -67,6 +70,14 @@ export function initCarousel(carouselEl) {
         marker.setAttribute("aria-current", "true");
       } else {
         marker.removeAttribute("aria-current");
+      }
+    });
+
+    externalButtons.forEach((btn, i) => {
+      if (i === index) {
+        btn.setAttribute("aria-current", "true");
+      } else {
+        btn.removeAttribute("aria-current");
       }
     });
 
@@ -79,7 +90,7 @@ export function initCarousel(carouselEl) {
   function handleSettle(shouldAnnounce) {
     const index = findNearestIndex();
     pendingIndex = null;
-    updateMarkersAndCaption(index);
+    syncIndicators(index);
 
     if (shouldAnnounce && index !== settledIndex && statusEl) {
       const label = slides[index]?.dataset.caption;
@@ -96,7 +107,7 @@ export function initCarousel(carouselEl) {
     if (!targetSlide) return;
 
     pendingIndex = clamped;
-    updateMarkersAndCaption(clamped);
+    syncIndicators(clamped);
 
     const targetLeft =
       targetSlide.offsetLeft - (track.clientWidth - targetSlide.offsetWidth) / 2;
@@ -111,14 +122,13 @@ export function initCarousel(carouselEl) {
     }
   }
 
-  // Live marker updates throttled to one check per animation frame.
   track.addEventListener(
     "scroll",
     () => {
       if (pendingIndex === null && !rafId) {
         rafId = window.requestAnimationFrame(() => {
           rafId = 0;
-          updateMarkersAndCaption(findNearestIndex());
+          syncIndicators(findNearestIndex());
         });
       }
 
@@ -134,7 +144,6 @@ export function initCarousel(carouselEl) {
     track.addEventListener("scrollend", () => handleSettle(true));
   }
 
-  // Keyboard arrow navigation when the track itself has focus.
   track.addEventListener("keydown", (event) => {
     if (event.key === "ArrowLeft") {
       event.preventDefault();
@@ -145,7 +154,7 @@ export function initCarousel(carouselEl) {
     }
   });
 
-  // Mouse click-and-drag swiping for desktop pointers (touch/trackpad use native scroll).
+  // Mouse drag-to-swipe for desktop pointers (touch/trackpad use native scroll).
   let isDragging = false;
   let dragStartX = 0;
   let dragStartScroll = 0;
@@ -189,6 +198,5 @@ export function initCarousel(carouselEl) {
   track.addEventListener("pointerup", finishDrag);
   track.addEventListener("pointercancel", finishDrag);
 
-  // Sync initial markers silently without triggering aria-live on load.
-  updateMarkersAndCaption(0);
+  syncIndicators(0);
 }

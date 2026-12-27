@@ -1,15 +1,16 @@
 /**
- * main.js — Application entry point for Wai Yan Hein's portfolio.
+ * main.js — Application entry point for Wai Yan Hein's Editorial Swiss-iOS portfolio.
  *
- * Initializes theme switching, Bento data rendering, scroll animations,
- * accessible form validation, mobile menu drawer, active-section scroll-spy,
- * one-click email copying with polite toast feedback, and the footer year.
+ * Initializes theme switching, data-driven rendering, scroll animations,
+ * accessible form validation, mobile menu, active-section scroll-spy,
+ * one-click email copying, the native <dialog> command palette, and footer year.
  */
 
-import { initTheme } from "./theme.js";
-import { renderPortfolio } from "./render.js?v=4";
-import { initScrollAnimations } from "./animations.js";
-import { initContactForm } from "./form.js";
+import { initTheme } from "./theme.js?v=5";
+import { renderPortfolio } from "./render.js?v=7";
+import { initScrollAnimations } from "./animations.js?v=5";
+import { initContactForm } from "./form.js?v=5";
+import { initCommandPalette } from "./command-palette.js?v=5";
 
 function initMobileMenu() {
   const menuBtn = document.getElementById("menu-toggle");
@@ -25,9 +26,15 @@ function initMobileMenu() {
     );
   };
 
-  menuBtn.addEventListener("click", () => {
+  menuBtn.addEventListener("click", (event) => {
+    event.stopPropagation();
     const isExpanded = menuBtn.getAttribute("aria-expanded") === "true";
     setOpen(!isExpanded);
+  });
+
+  // Reset mobile drawer state if viewport widens to desktop inline nav.
+  window.matchMedia("(min-width: 64rem)").addEventListener("change", (event) => {
+    if (event.matches) setOpen(false);
   });
 
   navMenu.addEventListener("click", (event) => {
@@ -113,7 +120,6 @@ async function copyText(value) {
     return;
   }
 
-  // Fallback for older browsers or non-secure local contexts.
   const helper = document.createElement("textarea");
   helper.value = value;
   helper.setAttribute("readonly", "");
@@ -126,28 +132,29 @@ async function copyText(value) {
 
 function initCopyEmail() {
   const btn = document.getElementById("copy-email-btn");
-  if (!btn) return;
-
-  const email = btn.dataset.email;
-  if (!email) return;
-
+  const email = btn?.dataset.email || "waiyanhein8140@gmail.com";
   let resetTimer;
-  btn.addEventListener("click", async () => {
+
+  const copyHandler = async () => {
     try {
       await copyText(email);
-      btn.classList.add("is-copied");
-      btn.setAttribute("aria-label", "Email address copied");
+      if (btn) {
+        btn.classList.add("is-copied");
+        btn.setAttribute("aria-label", "Email address copied");
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
+          btn.classList.remove("is-copied");
+          btn.setAttribute("aria-label", "Copy email address");
+        }, 2200);
+      }
       showToast("Email copied to clipboard");
-
-      clearTimeout(resetTimer);
-      resetTimer = setTimeout(() => {
-        btn.classList.remove("is-copied");
-        btn.setAttribute("aria-label", "Copy email address");
-      }, 2200);
     } catch {
       showToast("Could not copy automatically. Please copy the address directly.");
     }
-  });
+  };
+
+  btn?.addEventListener("click", copyHandler);
+  return copyHandler;
 }
 
 function updateFooterYear() {
@@ -163,5 +170,9 @@ initScrollAnimations();
 initContactForm();
 initMobileMenu();
 initScrollSpy();
-initCopyEmail();
+const copyEmailAction = initCopyEmail();
+initCommandPalette({
+  onCopyEmail: copyEmailAction,
+  onToggleTheme: () => document.getElementById("theme-toggle")?.click()
+});
 updateFooterYear();

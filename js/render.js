@@ -1,16 +1,14 @@
 /**
- * render.js — Data-driven rendering for the redesigned Apple Bento layout.
+ * render.js — Data-driven rendering for the Editorial Swiss-iOS portfolio.
  *
- * Renders the first entry in `projects.js` as a full-width Featured Spotlight
- * card with a 9:20 phone bezel frame (supporting a swipeable screenshot
- * carousel when `project.images` is provided), extra entries in a 2-column
- * Bento grid below, and a compact horizontal strip for future additions.
+ * Builds the interactive feature-synced Shop Mate showcase, the filterable
+ * Stack & Tools matrix, and lazy YouTube facades safely via DOM APIs.
  */
 
-import { projects } from "./data/projects.js?v=2";
-import { skillGroups } from "./data/skills.js";
-import { youtubeVideos } from "./data/content.js";
-import { initCarousel } from "./carousel.js?v=3";
+import { projects } from "./data/projects.js?v=5";
+import { skillGroups } from "./data/skills.js?v=5";
+import { youtubeVideos } from "./data/content.js?v=5";
+import { initCarousel } from "./carousel.js?v=5";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 const YOUTUBE_ID_PATTERN = /^[a-zA-Z0-9_-]{11}$/;
@@ -31,7 +29,6 @@ const ICON_PATHS = {
     "m21 15-5-5L5 21"
   ],
   download: ["M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4", "m7 10 5 5 5-5", "M12 15V3"],
-  plus: ["M12 5v14", "M5 12h14"],
   play: ["m8 5 11 7-11 7V5z"],
   video: [
     "m22 8-6 4 6 4V8Z",
@@ -41,12 +38,6 @@ const ICON_PATHS = {
     "M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z",
     "M12 18h.01"
   ]
-};
-
-const SKILL_TINTS = {
-  languages: "is-blue",
-  "mobile-embedded": "is-teal",
-  "automation-ai": "is-indigo"
 };
 
 function isPlaceholder(value) {
@@ -111,19 +102,46 @@ function createActionControl(project) {
   return badge;
 }
 
+function createIPhoneFrame(screenEl) {
+  const mockup = createEl("div", "device-mockup");
+
+  // Decorative physical iPhone buttons outside the titanium rim.
+  for (const cls of [
+    "iphone-btn-action",
+    "iphone-btn-vol-up",
+    "iphone-btn-vol-down",
+    "iphone-btn-power"
+  ]) {
+    const btn = createEl("span", `iphone-side-btn ${cls}`);
+    btn.setAttribute("aria-hidden", "true");
+    mockup.appendChild(btn);
+  }
+
+  const bezel = createEl("div", "iphone-bezel");
+
+  const speaker = createEl("span", "iphone-speaker");
+  speaker.setAttribute("aria-hidden", "true");
+  bezel.appendChild(speaker);
+
+  bezel.appendChild(screenEl);
+
+  const homebar = createEl("span", "iphone-homebar");
+  homebar.setAttribute("aria-hidden", "true");
+  bezel.appendChild(homebar);
+
+  mockup.appendChild(bezel);
+  return mockup;
+}
+
 function buildDeviceShowcase(project) {
   const gallery = Array.isArray(project.images) ? project.images : [];
 
-  // Multi-screenshot swipeable carousel inside a 9:20 phone bezel.
   if (gallery.length > 1) {
     const carousel = createEl("div", "device-carousel");
     carousel.setAttribute("role", "region");
     carousel.setAttribute("aria-roledescription", "carousel");
     carousel.setAttribute("aria-label", `${project.title} app screenshots`);
 
-    const viewport = createEl("div", "device-stage-viewport");
-
-    const mockup = createEl("div", "device-mockup");
     const screen = createEl("div", "device-screen has-media");
     const track = createEl("div", "device-track");
     track.tabIndex = 0;
@@ -158,9 +176,7 @@ function buildDeviceShowcase(project) {
     });
 
     screen.appendChild(track);
-    mockup.appendChild(screen);
-    viewport.appendChild(mockup);
-    carousel.appendChild(viewport);
+    carousel.appendChild(createIPhoneFrame(screen));
 
     const footer = createEl("div", "carousel-footer");
     footer.appendChild(createEl("p", "carousel-caption"));
@@ -175,14 +191,12 @@ function buildDeviceShowcase(project) {
     status.setAttribute("aria-live", "polite");
     carousel.appendChild(status);
 
-    return { node: carousel, isCarousel: true };
+    return { node: carousel, gallery, isCarousel: true };
   }
 
-  // Single screenshot or placeholder fallback.
   const singleSrc = gallery[0]?.src ?? project.image;
   const singleAlt = gallery[0]?.alt ?? project.imageAlt ?? `${project.title} screenshot`;
 
-  const mockup = createEl("div", "device-mockup");
   const hasRealImage = !isPlaceholder(singleSrc);
   const screen = createEl(
     "div",
@@ -206,22 +220,46 @@ function buildDeviceShowcase(project) {
     );
   }
 
-  mockup.appendChild(screen);
-  return { node: mockup, isCarousel: false };
+  return { node: createIPhoneFrame(screen), gallery, isCarousel: false };
 }
 
-function createSpotlightCard(project) {
-  const card = createEl("article", "bento-card project-spotlight");
+function createFeaturedShowcase(project) {
+  const card = createEl("article", "project-showcase");
 
-  const stage = createEl("div", "spotlight-stage");
-  const { node, isCarousel } = buildDeviceShowcase(project);
+  const stage = createEl("div", "showcase-stage");
+  const { node, gallery, isCarousel } = buildDeviceShowcase(project);
   stage.appendChild(node);
   card.appendChild(stage);
 
-  const body = createEl("div", "spotlight-body");
-  body.appendChild(createEl("p", "card-kicker", "Featured Project"));
-  body.appendChild(createEl("h3", "spotlight-title", project.title));
-  body.appendChild(createEl("p", "card-muted", project.summary));
+  const details = createEl("div", "showcase-details");
+  details.appendChild(createEl("p", "mono-kicker", "Featured App"));
+  details.appendChild(createEl("h3", "showcase-title", project.title));
+  details.appendChild(createEl("p", "card-muted", project.summary));
+
+  const featureButtons = [];
+  if (isCarousel && gallery.length > 1) {
+    const tour = createEl("div", "feature-tour");
+    tour.setAttribute("role", "group");
+    tour.setAttribute("aria-label", `${project.title} screen tour`);
+
+    gallery.forEach((item, index) => {
+      const btn = createEl("button", "feature-step-btn");
+      btn.type = "button";
+
+      const left = createEl("span", "feature-step-left");
+      left.appendChild(createEl("span", "feature-step-num", `0${index + 1}`));
+      left.appendChild(createEl("span", "", item.caption || `Screen ${index + 1}`));
+
+      const indicator = createEl("span", "feature-step-indicator", "Viewing");
+      indicator.setAttribute("aria-hidden", "true");
+
+      btn.append(left, indicator);
+      tour.appendChild(btn);
+      featureButtons.push(btn);
+    });
+
+    details.appendChild(tour);
+  }
 
   if (Array.isArray(project.tags) && project.tags.length > 0) {
     const tagList = createEl("ul", "chip-list");
@@ -229,29 +267,19 @@ function createSpotlightCard(project) {
     for (const tag of project.tags) {
       tagList.appendChild(createEl("li", "chip", tag));
     }
-    body.appendChild(tagList);
+    details.appendChild(tagList);
   }
 
-  if (isCarousel) {
-    body.appendChild(
-      createEl(
-        "p",
-        "spotlight-hint",
-        "Swipe across the phone screen or tap the dots below to explore all 4 views."
-      )
-    );
-  }
-
-  const actions = createEl("div", "spotlight-actions");
+  const actions = createEl("div", "showcase-actions");
   actions.appendChild(createActionControl(project));
-  body.appendChild(actions);
+  details.appendChild(actions);
 
-  card.appendChild(body);
-  return { card, carouselEl: isCarousel ? node : null };
+  card.appendChild(details);
+  return { card, carouselEl: isCarousel ? node : null, featureButtons };
 }
 
 function createSecondaryCard(project) {
-  const card = createEl("article", "bento-card bento-card-interactive project-card");
+  const card = createEl("article", "project-card");
   const firstImage = Array.isArray(project.images) ? project.images[0]?.src : project.image;
   const firstAlt = Array.isArray(project.images) ? project.images[0]?.alt : project.imageAlt;
 
@@ -289,9 +317,9 @@ function createSecondaryCard(project) {
     body.appendChild(tagList);
   }
 
-  const footer = createEl("div", "project-footer");
-  footer.appendChild(createActionControl(project));
-  body.appendChild(footer);
+  const actions = createEl("div", "showcase-actions");
+  actions.appendChild(createActionControl(project));
+  body.appendChild(actions);
 
   card.appendChild(body);
   return card;
@@ -303,12 +331,14 @@ function renderProjects() {
 
   const fragment = document.createDocumentFragment();
   const [featured, ...rest] = projects;
-  let featuredCarousel = null;
+  let carouselSetup = null;
 
   if (featured) {
-    const { card, carouselEl } = createSpotlightCard(featured);
+    const { card, carouselEl, featureButtons } = createFeaturedShowcase(featured);
     fragment.appendChild(card);
-    featuredCarousel = carouselEl;
+    if (carouselEl) {
+      carouselSetup = { carouselEl, featureButtons };
+    }
   }
 
   if (rest.length > 0) {
@@ -319,55 +349,77 @@ function renderProjects() {
     fragment.appendChild(subgrid);
   }
 
-  const moreStrip = createEl("div", "projects-more-strip");
-  const copy = createEl("div", "projects-more-copy");
-  copy.appendChild(createIcon("plus", "btn-icon"));
-  copy.appendChild(
-    createEl("span", "", "More projects can be added as a single entry in js/data/projects.js.")
-  );
-  moreStrip.appendChild(copy);
-  moreStrip.appendChild(createEl("span", "placeholder-label", "[Additional projects: add later]"));
-  fragment.appendChild(moreStrip);
+  const moreRow = createEl("div", "projects-more-row");
+  moreRow.appendChild(createEl("span", "", "More projects coming soon."));
+  moreRow.appendChild(createEl("span", "placeholder-label", "[Additional projects: add later]"));
+  fragment.appendChild(moreRow);
 
   container.appendChild(fragment);
 
-  if (featuredCarousel) {
-    initCarousel(featuredCarousel);
+  if (carouselSetup) {
+    initCarousel(carouselSetup.carouselEl, {
+      externalButtons: carouselSetup.featureButtons
+    });
   }
 }
 
 function renderSkills() {
-  const grid = document.getElementById("skills-grid");
-  if (!grid) return;
+  const filterBar = document.getElementById("stack-filters");
+  const matrix = document.getElementById("skills-grid");
+  if (!matrix) return;
 
+  const rowMap = [];
   const fragment = document.createDocumentFragment();
 
   for (const group of skillGroups) {
-    const card = createEl("article", "bento-card bento-card-interactive skill-card");
+    const row = createEl("article", "stack-row");
+    row.dataset.category = group.id;
 
-    const head = createEl("div", "skill-card-head");
-    const tint = SKILL_TINTS[group.id] || "is-blue";
-    const badge = createEl("span", `icon-badge ${tint}`);
-    badge.setAttribute("aria-hidden", "true");
-    badge.appendChild(createIcon(group.icon));
-    head.appendChild(badge);
-    head.appendChild(createEl("h3", "card-title", group.title));
-    card.appendChild(head);
+    const meta = createEl("div", "stack-row-meta");
+    const title = createEl("h3", "stack-row-title");
+    const iconBadge = createEl("span", "stack-icon-badge");
+    iconBadge.setAttribute("aria-hidden", "true");
+    iconBadge.appendChild(createIcon(group.icon));
+    title.appendChild(iconBadge);
+    title.appendChild(document.createTextNode(group.title));
+    meta.appendChild(title);
 
     if (group.description) {
-      card.appendChild(createEl("p", "card-muted", group.description));
+      meta.appendChild(createEl("p", "stack-row-desc", group.description));
     }
 
-    const list = createEl("ul", "skill-items");
+    const list = createEl("ul", "stack-items");
     for (const item of group.items) {
-      list.appendChild(createEl("li", "skill-pill", item));
+      list.appendChild(createEl("li", "stack-pill", item));
     }
-    card.appendChild(list);
 
-    fragment.appendChild(card);
+    row.append(meta, list);
+    fragment.appendChild(row);
+    rowMap.push(row);
   }
 
-  grid.appendChild(fragment);
+  matrix.appendChild(fragment);
+
+  if (!filterBar) return;
+
+  const filters = [
+    { id: "all", label: "All" },
+    ...skillGroups.map((g) => ({ id: g.id, label: g.title }))
+  ];
+
+  const buttons = filters.map((filter, index) => {
+    const btn = createEl("button", "filter-btn", filter.label);
+    btn.type = "button";
+    btn.setAttribute("aria-pressed", String(index === 0));
+    btn.addEventListener("click", () => {
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      rowMap.forEach((row) => {
+        row.hidden = filter.id !== "all" && row.dataset.category !== filter.id;
+      });
+    });
+    filterBar.appendChild(btn);
+    return btn;
+  });
 }
 
 function buildYouTubeFacade(video) {
@@ -411,7 +463,7 @@ function renderContent() {
   const fragment = document.createDocumentFragment();
 
   for (const video of youtubeVideos) {
-    const card = createEl("article", "bento-card bento-card-interactive video-card");
+    const card = createEl("article", "video-card");
     const hasRealId = YOUTUBE_ID_PATTERN.test(video.videoId);
 
     if (hasRealId) {

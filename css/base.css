@@ -1,8 +1,5 @@
 /**
- * base.css — Global reset, typography defaults, focus rings, and accessibility helpers.
- *
- * Sets predictable box sizing, respects reduced-motion preferences, and
- * maintains a consistent high-contrast focus ring across every control.
+ * base.css — Global reset, typographic rules, focus rings, and reduced-motion guards.
  */
 
 *,
@@ -13,7 +10,7 @@
 
 html {
   font-size: 100%;
-  scroll-padding-top: calc(var(--header-offset) + var(--space-4));
+  scroll-padding-top: calc(var(--header-height) + var(--space-6));
   -webkit-text-size-adjust: 100%;
 }
 
@@ -33,9 +30,6 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
-  transition:
-    background-color var(--duration-base) var(--ease-out),
-    color var(--duration-base) var(--ease-out);
 }
 
 h1,
@@ -54,7 +48,7 @@ h2,
 h3 {
   font-family: var(--font-heading);
   line-height: var(--leading-tight);
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
   color: var(--color-text);
 }
 
@@ -73,21 +67,17 @@ svg {
 a {
   color: var(--color-accent);
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
+  text-underline-offset: 0.22em;
 }
 
 a:hover {
   color: var(--color-accent-hover);
 }
 
-code {
+code,
+kbd {
   font-family: var(--font-mono);
-  font-size: 0.875em;
-  padding: 0.14em 0.42em;
-  border-radius: var(--radius-xs);
-  background-color: var(--color-surface-subtle);
-  border: 1px solid var(--color-border);
-  color: var(--color-text);
+  font-size: 0.85em;
 }
 
 button,
@@ -97,17 +87,17 @@ textarea {
   color: inherit;
 }
 
-/* Strong, unmistakable keyboard focus indicator (WCAG 2.4.7) */
+/* High-contrast keyboard focus outline (WCAG 2.4.7) */
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
 }
 
-/* Skip link stays hidden offscreen until focused by keyboard */
+/* Skip link stays offscreen until keyboard focus reaches it */
 .skip-link {
   position: fixed;
-  top: var(--space-4);
-  left: var(--space-4);
+  top: var(--space-3);
+  left: var(--space-3);
   z-index: var(--z-skip);
   padding: var(--space-3) var(--space-5);
   border-radius: var(--radius-pill);
@@ -125,7 +115,7 @@ textarea {
   color: var(--color-on-accent);
 }
 
-/* Hides content visually while keeping it readable to assistive technologies */
+/* Visually hidden while staying accessible to screen readers */
 .visually-hidden:where(:not(:focus-within, :active)) {
   position: absolute !important;
   clip-path: inset(50%) !important;
@@ -138,7 +128,7 @@ textarea {
   white-space: nowrap !important;
 }
 
-/* Respect users who ask for minimal or no motion */
+/* Disable non-essential motion when requested */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

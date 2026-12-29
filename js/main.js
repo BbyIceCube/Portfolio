@@ -7,7 +7,7 @@
  */
 
 import { initTheme } from "./theme.js?v=5";
-import { renderPortfolio } from "./render.js?v=7";
+import { renderPortfolio } from "./render.js?v=11";
 import { initScrollAnimations } from "./animations.js?v=5";
 import { initContactForm } from "./form.js?v=5";
 import { initCommandPalette } from "./command-palette.js?v=5";

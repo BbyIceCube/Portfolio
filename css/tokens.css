@@ -49,10 +49,12 @@
   --radius-device: 2rem;   /* 32px - 9:20 phone bezel */
   --radius-pill: 999px;
 
-  /* Layout & layering */
-  --container-max: 72rem;
-  --header-height: 4.25rem;
-  --rail-width: 16.5rem;
+  /* Layout & layering (fluid across mobile, tablet, laptop, and wide monitors) */
+  --container-max: 74rem;
+  --container-gutter: clamp(1rem, 3.5vw, 2.5rem);
+  --header-height: clamp(3.75rem, 5vw, 4.35rem);
+  --rail-width: clamp(13.25rem, 18vw, 17.5rem);
+  --section-pad-y: clamp(3rem, 6.5vw, 5.5rem);
   --z-base: 1;
   --z-header: 100;
   --z-drawer: 200;

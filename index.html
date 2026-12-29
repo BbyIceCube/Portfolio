@@ -47,10 +47,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
   <!-- Design system and responsive stylesheets -->
-  <link rel="stylesheet" href="./css/tokens.css?v=7">
+  <link rel="stylesheet" href="./css/tokens.css?v=14">
   <link rel="stylesheet" href="./css/base.css?v=5">
-  <link rel="stylesheet" href="./css/layout.css?v=8">
-  <link rel="stylesheet" href="./css/components.css?v=7">
+  <link rel="stylesheet" href="./css/layout.css?v=14">
+  <link rel="stylesheet" href="./css/components.css?v=14">
 
   <!-- Structured data so search engines understand who this portfolio represents -->
   <script type="application/ld+json">
@@ -257,17 +257,19 @@
       </div>
     </section>
 
-    <!-- 02 — Selected Work (Interactive Feature-Synced Showcase) -->
+    <!-- 02 — Selected Work (Horizontal Swipe Deck + Left Rail Project List) -->
     <section id="projects" class="editorial-section reveal" aria-labelledby="projects-heading">
       <div class="container section-layout">
         <div class="section-rail">
           <p class="rail-index">02</p>
           <h2 id="projects-heading" class="rail-title">Selected Work</h2>
-          <p class="rail-note">Swipe the device preview or pick a feature to inspect each screen.</p>
+          <p class="rail-note">Pick a project below or swipe horizontally across the showcase.</p>
+          <nav id="projects-rail-list" class="rail-project-list" aria-label="Projects list"></nav>
+          <p class="rail-placeholder placeholder-label">[Additional projects: add later]</p>
         </div>
 
         <div class="section-canvas">
-          <div id="projects-grid" class="projects-stack"></div>
+          <div id="projects-grid" class="projects-deck-wrap"></div>
           <noscript>
             <p class="surface-panel fallback-note">Enable JavaScript to load the project showcase, or view my repositories on <a href="https://github.com/BbyIceCube" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
           </noscript>
@@ -581,6 +583,6 @@
   <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <!-- ES Module entry point; automatically deferred by browsers -->
-  <script type="module" src="./js/main.js?v=8"></script>
+  <script type="module" src="./js/main.js?v=11"></script>
 </body>
 </html>

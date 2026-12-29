@@ -1,21 +1,29 @@
 /**
  * projects.js — Single source of truth for portfolio projects.
  *
- * Keeping projects in a data array lets you add a new project later
- * with one small object entry instead of duplicating HTML markup.
- * A project can provide `images` (an array for a swipeable gallery)
- * or a single `image` path / [placeholder].
+ * Adding a new project object here automatically adds it to both the
+ * left rail project list under "02 Selected Work" and the horizontal
+ * swipeable project deck.
+ *
+ * Supported showcase types:
+ * - "mobile": 9:20 Titanium iPhone frame with swipeable screenshots + feature tour
+ * - "embed":  Single widescreen macOS window running an interactive live simulation
+ * - default:  Clean widescreen screenshot card
  */
 
 export const projects = [
   {
     id: "shop-mate",
+    showcaseType: "mobile",
+    shortType: "Mobile App",
+    kicker: "Featured Mobile App",
     title: "Shop Mate",
     summary:
       "Quick bill calculator and unit converter for small shops. It saves shopkeepers from writing down every sale by hand.",
     tags: ["Flutter", "Mobile App", "Utility"],
     downloadUrl: "[Shop Mate .apk download link: add later]",
     downloadLabel: "Download APK",
+    actionIcon: "download",
     images: [
       {
         src: "./assets/projects/shop-mate/01-bill-calculator.jpg",
@@ -46,18 +54,38 @@ export const projects = [
         alt: "Shop Mate live currency converter converting US Dollar to Myanmar Kyat alongside multi-currency rates"
       }
     ]
+  },
+  {
+    id: "arduino-line-follower",
+    showcaseType: "embed",
+    shortType: "3D Simulation",
+    kicker: "Interactive 3D Hardware Demo",
+    title: "Arduino 4WD Line Follower",
+    summary:
+      "Interactive 3D simulation of a 4WD Arduino UNO robot car with yellow TT motors, L298N driver, 4x 18650 battery pack, and dual IR sensors following a smooth black F1 circuit line—drag to orbit, scroll to zoom, or switch camera presets right inside the display.",
+    tags: ["Arduino", "C/C++", "3D Simulation", "Embedded"],
+    embedUrl: "http://localhost:8085/",
+    embedFallbackImage: "./assets/projects/line-follower/01-orbit-view.webp",
+    embedFallbackAlt:
+      "3D simulation of a 4WD Arduino UNO robot car following a black F1 circuit line",
+    downloadUrl: "https://github.com/BbyIceCube/Arduino-Black-line-follower",
+    downloadLabel: "View on GitHub",
+    actionIcon: "github"
   }
 
   /* [Additional projects: add later]
-   * Copy this template to add another project card:
+   * Copy this template to add another project to the horizontal deck:
    *
    * ,{
    *   id: "project-slug",
+   *   shortType: "Web App",
+   *   kicker: "Featured Project",
    *   title: "Project Name",
    *   summary: "One or two sentences explaining what it solves and who it helps.",
    *   tags: ["Tech 1", "Tech 2"],
-   *   downloadUrl: "https://example.com/live-or-repo-link",
-   *   downloadLabel: "View Project",
+   *   downloadUrl: "https://github.com/BbyIceCube/your-repo",
+   *   downloadLabel: "View on GitHub",
+   *   actionIcon: "github",
    *   image: "./assets/project-screenshot.webp",
    *   imageAlt: "Short description of what the screenshot shows"
    * }

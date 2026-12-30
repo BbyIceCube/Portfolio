@@ -32,14 +32,14 @@
   gap: var(--space-4);
 }
 
-/* Pure-CSS reading progress bar along the bottom edge of the header */
+/* Pure-CSS Aurora gradient reading progress bar along the bottom edge of the header */
 .scroll-progress {
   position: absolute;
   left: 0;
   right: 0;
   bottom: -1px;
-  height: 2px;
-  background-color: var(--color-accent);
+  height: 2.5px;
+  background: var(--gradient-aurora);
   transform-origin: left center;
   transform: scaleX(0);
   pointer-events: none;
@@ -82,10 +82,10 @@
 }
 
 .brand-dot {
-  width: 0.625rem;
-  height: 0.625rem;
+  width: 0.7rem;
+  height: 0.7rem;
   border-radius: 50%;
-  background-color: var(--color-accent);
+  background: var(--gradient-aurora);
   flex-shrink: 0;
 }
 
@@ -138,7 +138,8 @@
 }
 
 .nav-link.is-active {
-  color: var(--color-accent);
+  background-color: var(--color-box-blue);
+  color: var(--color-tint-blue);
   font-weight: 600;
 }
 
@@ -154,15 +155,96 @@
   display: block;
 }
 
-/* Asymmetric Editorial Hero */
+/* Asymmetric Soft Aurora Hero with slow GPU-composited drifting ambient orbs */
 .hero-section {
   position: relative;
-  padding-block: clamp(2.25rem, 5vw, 4rem) var(--section-pad-y);
-  background:
-    radial-gradient(ellipse 65% 45% at 22% 10%, var(--color-glow), transparent 72%),
-    radial-gradient(ellipse 50% 40% at 80% 24%, var(--color-glow-secondary), transparent 70%),
-    linear-gradient(to right, var(--color-grid-line) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 5.5rem 100%;
+  overflow: hidden;
+  padding-block: clamp(2.5rem, 5.5vw, 4.5rem) var(--section-pad-y);
+  background-image: linear-gradient(to right, var(--color-grid-line) 1px, transparent 1px);
+  background-size: 5.5rem 100%;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.aurora-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.aurora-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+  will-change: transform;
+}
+
+.aurora-orb.orb-1 {
+  width: clamp(18rem, 42vw, 34rem);
+  height: clamp(18rem, 42vw, 34rem);
+  top: -12%;
+  left: -6%;
+  background: radial-gradient(circle, var(--orb-blue) 0%, transparent 70%);
+}
+
+.aurora-orb.orb-2 {
+  width: clamp(16rem, 36vw, 30rem);
+  height: clamp(16rem, 36vw, 30rem);
+  top: 4%;
+  right: -8%;
+  background: radial-gradient(circle, var(--orb-violet) 0%, transparent 70%);
+}
+
+.aurora-orb.orb-3 {
+  width: clamp(14rem, 30vw, 26rem);
+  height: clamp(14rem, 30vw, 26rem);
+  bottom: -24%;
+  left: 34%;
+  background: radial-gradient(circle, var(--orb-teal) 0%, var(--orb-coral) 45%, transparent 72%);
+}
+
+@keyframes aurora-drift-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2.5rem, 1.5rem, 0) scale(1.06);
+  }
+}
+
+@keyframes aurora-drift-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-2rem, 2rem, 0) scale(1.08);
+  }
+}
+
+@keyframes aurora-drift-c {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(1.75rem, -1.5rem, 0) scale(1.05);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .aurora-orb.orb-1 {
+    animation: aurora-drift-a 16s ease-in-out infinite;
+  }
+  .aurora-orb.orb-2 {
+    animation: aurora-drift-b 19s ease-in-out infinite;
+  }
+  .aurora-orb.orb-3 {
+    animation: aurora-drift-c 14s ease-in-out infinite;
+  }
 }
 
 .hero-meta-bar {
@@ -183,10 +265,34 @@
   margin-top: clamp(1.5rem, 3.5vw, 2.5rem);
 }
 
-/* Hairline-Divided Numbered Editorial Sections (01 - 06) */
+/* Hairline-Divided Numbered Editorial Sections (01 - 06) with subtle per-section color washes */
 .editorial-section {
   border-top: 1px solid var(--color-border);
   padding-block: var(--section-pad-y);
+}
+
+#about {
+  background-image: var(--section-wash-violet);
+}
+
+#projects {
+  background-image: var(--section-wash-blue);
+}
+
+#skills {
+  background-image: var(--section-wash-teal);
+}
+
+#content {
+  background-image: var(--section-wash-coral);
+}
+
+#resume {
+  background-image: var(--section-wash-blue);
+}
+
+#contact {
+  background-image: var(--section-wash-violet);
 }
 
 .section-layout {
@@ -239,10 +345,22 @@
   gap: var(--space-8);
 }
 
-/* Footer */
+/* Footer with subtle Aurora top border */
 .site-footer {
+  position: relative;
   border-top: 1px solid var(--color-border);
   padding-block: var(--space-8) calc(var(--space-8) + env(safe-area-inset-bottom, 0px));
+}
+
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--gradient-aurora);
+  opacity: 0.75;
 }
 
 .footer-inner {
@@ -280,8 +398,14 @@
 /* Container-driven inner layouts (always fit whether mobile, tablet, split-screen, or ultrawide) */
 @container canvas (min-width: 38rem) {
   .about-layout {
-    grid-template-columns: 1.35fr 0.85fr;
+    grid-template-columns: minmax(0, 1fr) 14rem;
     align-items: start;
+    gap: clamp(1.75rem, 3.5vw, 3rem);
+  }
+
+  .about-layout .portrait-frame {
+    width: 100%;
+    justify-self: end;
   }
 
   .projects-subgrid,

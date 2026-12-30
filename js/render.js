@@ -8,7 +8,7 @@
  * - Filterable Stack & Tools matrix and lazy YouTube facades
  */
 
-import { projects } from "./data/projects.js?v=11";
+import { projects } from "./data/projects.js?v=15";
 import { skillGroups } from "./data/skills.js?v=5";
 import { youtubeVideos } from "./data/content.js?v=5";
 import { initCarousel } from "./carousel.js?v=5";
@@ -70,6 +70,8 @@ function canEmbedLiveUrl(url) {
   if (!isSafeUrl(url)) return false;
   try {
     const parsed = new URL(url, window.location.href);
+    // Allow same-origin relative demos (works on both localhost and deployed HTTPS).
+    if (parsed.origin === window.location.origin) return true;
     const isLocalTarget =
       parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1";
     const isLocalPage =

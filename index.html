@@ -41,16 +41,16 @@
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
 
-  <!-- Preconnect to Google Fonts (strictly 2 families: Space Grotesk + Inter) -->
+  <!-- Preconnect to Google Fonts (strictly 2 families: Outfit + Work Sans) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
   <!-- Design system and responsive stylesheets -->
-  <link rel="stylesheet" href="./css/tokens.css?v=14">
-  <link rel="stylesheet" href="./css/base.css?v=5">
-  <link rel="stylesheet" href="./css/layout.css?v=14">
-  <link rel="stylesheet" href="./css/components.css?v=14">
+  <link rel="stylesheet" href="./css/tokens.css?v=20">
+  <link rel="stylesheet" href="./css/base.css?v=19">
+  <link rel="stylesheet" href="./css/layout.css?v=20">
+  <link rel="stylesheet" href="./css/components.css?v=20">
 
   <!-- Structured data so search engines understand who this portfolio represents -->
   <script type="application/ld+json">
@@ -138,9 +138,14 @@
   </header>
 
   <main id="main-content">
-    <!-- Asymmetric Editorial Swiss-iOS Hero -->
+    <!-- Asymmetric Soft Aurora Hero -->
     <section id="hero" class="hero-section" aria-labelledby="hero-title">
-      <div class="container">
+      <div class="aurora-backdrop" aria-hidden="true">
+        <span class="aurora-orb orb-1"></span>
+        <span class="aurora-orb orb-2"></span>
+        <span class="aurora-orb orb-3"></span>
+      </div>
+      <div class="container hero-content">
         <div class="hero-meta-bar">
           <p class="mono-kicker">00 / Portfolio &mdash; Wai Yan Hein</p>
           <p class="status-pill">
@@ -206,7 +211,8 @@
           <p class="rail-note">Background, focus, and the kind of work I am looking for.</p>
         </div>
 
-        <div class="section-canvas about-layout">
+        <div class="section-canvas">
+          <div class="about-layout">
           <div class="about-copy">
             <p class="about-statement">
               A Computer Science student focused on building calm, dependable software that solves everyday problems.
@@ -253,6 +259,7 @@
               <span>CS Major</span>
             </figcaption>
           </figure>
+          </div>
         </div>
       </div>
     </section>
@@ -376,7 +383,8 @@
           <p class="rail-note">Have a freelance project, internship, or junior role in mind? Say hello.</p>
         </div>
 
-        <div class="section-canvas contact-layout">
+        <div class="section-canvas">
+          <div class="contact-layout">
           <!-- Netlify Forms works natively on free Netlify static hosting with zero backend code.
                For server-side spam enforcement, enable Akismet or reCAPTCHA in Netlify Dashboard -> Site -> Forms. -->
           <form id="contact-form" class="surface-panel contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
@@ -538,6 +546,7 @@
               </span>
             </div>
           </div>
+          </div>
         </div>
       </div>
     </section>
@@ -583,6 +592,6 @@
   <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <!-- ES Module entry point; automatically deferred by browsers -->
-  <script type="module" src="./js/main.js?v=11"></script>
+  <script type="module" src="./js/main.js?v=15"></script>
 </body>
 </html>

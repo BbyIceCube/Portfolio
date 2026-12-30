@@ -64,7 +64,7 @@ export const projects = [
     summary:
       "Interactive 3D simulation of a 4WD Arduino UNO robot car with yellow TT motors, L298N driver, 4x 18650 battery pack, and dual IR sensors following a smooth black F1 circuit line—drag to orbit, scroll to zoom, or switch camera presets right inside the display.",
     tags: ["Arduino", "C/C++", "3D Simulation", "Embedded"],
-    embedUrl: "http://localhost:8085/",
+    embedUrl: "./line-follower-3d/",
     embedFallbackImage: "./assets/projects/line-follower/01-orbit-view.webp",
     embedFallbackAlt:
       "3D simulation of a 4WD Arduino UNO robot car following a black F1 circuit line",

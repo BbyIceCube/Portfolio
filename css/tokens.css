@@ -1,17 +1,17 @@
 /**
- * tokens.css — Editorial Swiss-iOS Minimalist Design System Tokens.
+ * tokens.css — Soft Aurora Editorial Design System Tokens.
  *
  * Strictly zero raw colors live outside this file. All color tokens use
  * `light-dark()` paired with `<meta name="color-scheme">` so Light (Warm
- * Alabaster Paper) and Dark (Soft-Dim Obsidian Graphite) stay WCAG AA compliant.
+ * Pearl Paper) and Dark (Deep Twilight Indigo) remain eye-friendly and WCAG AA compliant.
  */
 
 :root {
   color-scheme: light dark;
 
-  /* Typography (2 Google Font families + system monospace for indices/specs) */
-  --font-heading: "Space Grotesk", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
-  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  /* Typography (Outfit + Work Sans + system monospace for indices) */
+  --font-heading: "Outfit", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+  --font-body: "Work Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --text-xs: 0.8125rem;   /* 13px - indices / micro labels */
@@ -21,38 +21,38 @@
   --text-xl: 1.375rem;    /* 22px - subheadings */
   --text-2xl: 1.75rem;    /* 28px - section rail titles */
   --text-3xl: 2.25rem;    /* 36px - featured project title */
-  --text-hero: clamp(2.875rem, 8.2vw, 5.75rem);
+  --text-hero: clamp(3rem, 8.6vw, 6rem);
 
-  --leading-tight: 1.04;
+  --leading-tight: 1.03;
   --leading-snug: 1.28;
   --leading-body: 1.65;
 
   /* Spacing scale (4px / 8px rhythm) */
-  --space-1: 0.25rem;   /* 4px */
-  --space-2: 0.5rem;    /* 8px */
-  --space-3: 0.75rem;   /* 12px */
-  --space-4: 1rem;      /* 16px */
-  --space-5: 1.25rem;   /* 20px */
-  --space-6: 1.5rem;    /* 24px */
-  --space-8: 2rem;      /* 32px */
-  --space-10: 2.5rem;   /* 40px */
-  --space-12: 3rem;     /* 48px */
-  --space-16: 4rem;     /* 64px */
-  --space-20: 5rem;     /* 80px */
-  --space-24: 6rem;     /* 96px */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
 
-  /* Radii (crisp architectural iOS curves) */
-  --radius-xs: 0.5rem;     /* 8px - keycaps, tiny tags */
-  --radius-sm: 0.75rem;    /* 12px - inputs, segments */
-  --radius-md: 1.125rem;   /* 18px - surfaces, portrait */
-  --radius-lg: 1.5rem;     /* 24px - modal, showcase stage */
-  --radius-device: 2rem;   /* 32px - 9:20 phone bezel */
+  /* Radii (sculpted organic-modern curves) */
+  --radius-xs: 0.5rem;
+  --radius-sm: 0.8rem;
+  --radius-md: 1.2rem;
+  --radius-lg: 1.6rem;
+  --radius-device: 2rem;
   --radius-pill: 999px;
 
-  /* Layout & layering (fluid across mobile, tablet, laptop, and wide monitors) */
+  /* Fluid layout & layering */
   --container-max: 74rem;
   --container-gutter: clamp(1rem, 3.5vw, 2.5rem);
-  --header-height: clamp(3.75rem, 5vw, 4.35rem);
+  --header-height: clamp(3.75rem, 5vw, 4.4rem);
   --rail-width: clamp(13.25rem, 18vw, 17.5rem);
   --section-pad-y: clamp(3rem, 6.5vw, 5.5rem);
   --z-base: 1;
@@ -61,100 +61,160 @@
   --z-toast: 500;
   --z-skip: 1000;
 
-  /* Motion (transform & opacity only, 150-300ms ease-out) */
-  --duration-fast: 150ms;
-  --duration-base: 240ms;
-  --duration-slow: 420ms;
+  /* Smooth motion curves */
+  --duration-fast: 180ms;
+  --duration-base: 280ms;
+  --duration-slow: 480ms;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Paired Soft-Dim Stone Light & Soft-Dim Obsidian Dark Palette (WCAG AA >= 4.5:1) */
-  --color-bg: light-dark(#E7EAF0, #0D0E11);
-  --color-surface: light-dark(#F1F3F7, #14161B);
-  --color-surface-elevated: light-dark(#F5F6F9, #1A1D24);
-  --color-surface-subtle: light-dark(#DDE2EB, #1D2028);
-  --color-surface-glass: light-dark(rgba(231, 234, 240, 0.84), rgba(13, 14, 17, 0.78));
-  --color-backdrop: light-dark(rgba(22, 26, 36, 0.42), rgba(0, 0, 0, 0.62));
+  /* Paired Warm Pearl Light & Twilight Indigo Dark Neutrals (no glaring white) */
+  --color-bg: light-dark(#EAEAE3, #0B0D14);
+  --color-surface: light-dark(#F4F3EE, #131722);
+  --color-surface-elevated: light-dark(#F8F7F3, #191E2D);
+  --color-surface-subtle: light-dark(#DFDDD4, #1C2233);
+  --color-surface-glass: light-dark(rgba(234, 234, 227, 0.78), rgba(11, 13, 20, 0.74));
+  --color-backdrop: light-dark(rgba(22, 24, 34, 0.42), rgba(5, 7, 12, 0.68));
 
-  --color-border: light-dark(rgba(22, 26, 36, 0.11), rgba(244, 245, 247, 0.09));
-  --color-border-strong: light-dark(rgba(22, 26, 36, 0.2), rgba(244, 245, 247, 0.18));
-  --color-specular: light-dark(rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.07));
+  --color-border: light-dark(rgba(27, 28, 34, 0.1), rgba(242, 244, 250, 0.09));
+  --color-border-strong: light-dark(rgba(27, 28, 34, 0.18), rgba(242, 244, 250, 0.18));
+  --color-specular: light-dark(rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0.08));
 
-  --color-text: light-dark(#181C24, #F4F5F7);
-  --color-text-muted: light-dark(#495163, #969DA9);
-  --color-text-subtle: light-dark(#565F73, #848C9B);
+  --color-text: light-dark(#1B1C22, #F2F4FA);
+  --color-text-muted: light-dark(#484C59, #9CA6BC);
+  --color-text-subtle: light-dark(#565B6B, #8691AA);
 
-  --color-accent: light-dark(#195FD0, #5B9DFF);
-  --color-accent-hover: light-dark(#134DAD, #7AB0FF);
-  --color-accent-soft: light-dark(rgba(25, 95, 208, 0.11), rgba(91, 157, 255, 0.14));
-  --color-on-accent: light-dark(#F5F7FB, #09101D);
+  /* Signature 4-Color Vibrant-Yet-Calm Aurora Spectrum (WCAG AA checked) */
+  --color-accent: light-dark(#2457D6, #6AA8FF);
+  --color-accent-hover: light-dark(#1B45B0, #8BBDFF);
+  --color-accent-soft: light-dark(rgba(36, 87, 214, 0.14), rgba(106, 168, 255, 0.18));
+  --color-on-accent: light-dark(#F7F9FD, #071020);
+
+  --color-tint-blue: light-dark(#1D4ED8, #6AA8FF);
+  --color-box-blue: light-dark(#D7E3FC, rgba(106, 168, 255, 0.14));
+  --color-box-blue-border: light-dark(rgba(29, 78, 216, 0.28), rgba(106, 168, 255, 0.3));
+
+  --color-tint-violet: light-dark(#6236D9, #AE92FF);
+  --color-box-violet: light-dark(#E3D9FB, rgba(174, 146, 255, 0.15));
+  --color-box-violet-border: light-dark(rgba(98, 54, 217, 0.28), rgba(174, 146, 255, 0.3));
+
+  --color-tint-teal: light-dark(#0B7B60, #38D9AD);
+  --color-box-teal: light-dark(#CBECE1, rgba(56, 217, 173, 0.14));
+  --color-box-teal-border: light-dark(rgba(11, 123, 96, 0.28), rgba(56, 217, 173, 0.3));
+
+  --color-tint-coral: light-dark(#C43E2E, #FF8E6E);
+  --color-box-coral: light-dark(#F9DCD4, rgba(255, 142, 110, 0.14));
+  --color-box-coral-border: light-dark(rgba(196, 62, 46, 0.28), rgba(255, 142, 110, 0.3));
+
+  --color-tint-indigo: var(--color-tint-violet);
+  --color-box-indigo: var(--color-box-violet);
+  --color-box-indigo-border: var(--color-box-violet-border);
+
+  --color-box-warm: light-dark(#F2E5CF, #1B1826);
+  --color-box-warm-border: light-dark(rgba(194, 120, 48, 0.25), rgba(255, 184, 108, 0.22));
 
   /* Semantic feedback */
   --color-error: light-dark(#B92525, #FF6B6B);
-  --color-error-bg: light-dark(rgba(185, 37, 37, 0.1), rgba(255, 107, 107, 0.12));
-  --color-success: light-dark(#157038, #4ADE80);
-  --color-success-bg: light-dark(rgba(21, 112, 56, 0.11), rgba(74, 222, 128, 0.13));
+  --color-error-bg: light-dark(rgba(185, 37, 37, 0.11), rgba(255, 107, 107, 0.14));
+  --color-success: light-dark(#0B7B60, #38D9AD);
+  --color-success-bg: light-dark(rgba(11, 123, 96, 0.14), rgba(56, 217, 173, 0.17));
 
-  /* Restrained soft-tinted box & widget colors (gives light theme gentle personality without glare) */
-  --color-tint-blue: light-dark(#195FD0, #5B9DFF);
-  --color-box-blue: light-dark(#E3ECF9, rgba(91, 157, 255, 0.08));
-  --color-box-blue-border: light-dark(rgba(25, 95, 208, 0.18), rgba(91, 157, 255, 0.18));
+  /* Richer Aurora Ambient Orbs & Gradients */
+  --orb-blue: light-dark(rgba(36, 87, 214, 0.36), rgba(106, 168, 255, 0.3));
+  --orb-violet: light-dark(rgba(112, 62, 232, 0.3), rgba(174, 146, 255, 0.28));
+  --orb-teal: light-dark(rgba(14, 145, 114, 0.28), rgba(56, 217, 173, 0.24));
+  --orb-coral: light-dark(rgba(232, 102, 68, 0.28), rgba(255, 142, 110, 0.24));
 
-  --color-tint-teal: light-dark(#0F766E, #4FD1C5);
-  --color-box-teal: light-dark(#DFEFEA, rgba(79, 209, 197, 0.08));
-  --color-box-teal-border: light-dark(rgba(15, 118, 110, 0.18), rgba(79, 209, 197, 0.18));
+  --section-wash-violet: light-dark(
+    radial-gradient(ellipse 55% 48% at 12% 18%, rgba(112, 62, 232, 0.12), transparent 72%),
+    radial-gradient(ellipse 55% 48% at 12% 18%, rgba(174, 146, 255, 0.11), transparent 72%)
+  );
+  --section-wash-blue: light-dark(
+    radial-gradient(ellipse 60% 50% at 88% 20%, rgba(36, 87, 214, 0.12), transparent 72%),
+    radial-gradient(ellipse 60% 50% at 88% 20%, rgba(106, 168, 255, 0.11), transparent 72%)
+  );
+  --section-wash-teal: light-dark(
+    radial-gradient(ellipse 55% 50% at 15% 24%, rgba(14, 145, 114, 0.12), transparent 72%),
+    radial-gradient(ellipse 55% 50% at 15% 24%, rgba(56, 217, 173, 0.11), transparent 72%)
+  );
+  --section-wash-coral: light-dark(
+    radial-gradient(ellipse 55% 50% at 85% 22%, rgba(232, 102, 68, 0.13), transparent 72%),
+    radial-gradient(ellipse 55% 50% at 85% 22%, rgba(255, 142, 110, 0.11), transparent 72%)
+  );
 
-  --color-tint-indigo: light-dark(#4338CA, #8E98FF);
-  --color-box-indigo: light-dark(#E6E7F8, rgba(142, 152, 255, 0.09));
-  --color-box-indigo-border: light-dark(rgba(67, 56, 202, 0.18), rgba(142, 152, 255, 0.18));
-
-  --color-box-warm: light-dark(#ECE9E2, #15171D);
-  --color-box-warm-border: light-dark(rgba(92, 78, 56, 0.15), rgba(244, 245, 247, 0.1));
+  --gradient-aurora: linear-gradient(
+    95deg,
+    var(--color-tint-blue) 0%,
+    var(--color-tint-violet) 36%,
+    var(--color-tint-teal) 70%,
+    var(--color-tint-coral) 100%
+  );
+  --gradient-cta: linear-gradient(
+    115deg,
+    var(--color-tint-blue) 0%,
+    var(--color-tint-violet) 100%
+  );
+  --gradient-hero-name: light-dark(
+    linear-gradient(110deg, #1D4ED8 0%, #6D28D9 42%, #0B7B60 76%, #C43E2E 100%),
+    linear-gradient(110deg, #74B2FF 0%, #B79CFF 38%, #47E3B8 72%, #FF9B7D 100%)
+  );
+  --gradient-spec-card: light-dark(
+    linear-gradient(145deg, #EBF0FC 0%, #F1ECFC 55%, #E7F5F0 100%),
+    linear-gradient(145deg, rgba(106, 168, 255, 0.12) 0%, rgba(174, 146, 255, 0.11) 55%, rgba(56, 217, 173, 0.09) 100%)
+  );
+  --gradient-stage-blue: light-dark(
+    linear-gradient(145deg, #D5E2FC 0%, #E7DCF9 100%),
+    linear-gradient(145deg, rgba(106, 168, 255, 0.16) 0%, rgba(174, 146, 255, 0.15) 100%)
+  );
+  --gradient-stage-teal: light-dark(
+    linear-gradient(145deg, #CBECE1 0%, #D5E6FA 100%),
+    linear-gradient(145deg, rgba(56, 217, 173, 0.16) 0%, rgba(106, 168, 255, 0.12) 100%)
+  );
+  --gradient-resume: light-dark(
+    linear-gradient(135deg, #D8E4FC 0%, #E6DCFA 52%, #CDECE1 100%),
+    linear-gradient(135deg, rgba(106, 168, 255, 0.14) 0%, rgba(174, 146, 255, 0.13) 52%, rgba(56, 217, 173, 0.12) 100%)
+  );
+  --gradient-tiktok: light-dark(
+    linear-gradient(135deg, #E3D7FA 0%, #F9DCD4 100%),
+    linear-gradient(135deg, rgba(174, 146, 255, 0.16) 0%, rgba(255, 142, 110, 0.15) 100%)
+  );
+  --gradient-form-card: light-dark(
+    linear-gradient(160deg, #F5F4F0 0%, #ECE9F9 100%),
+    linear-gradient(160deg, #131722 0%, rgba(98, 54, 217, 0.14) 100%)
+  );
 
   /* Realistic Titanium iPhone hardware tokens */
-  --color-device-frame: light-dark(#0E1015, #050608);
-  --color-iphone-rim: light-dark(#8B92A0, #484E5C);
-  --color-iphone-highlight: light-dark(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.18));
+  --color-device-frame: light-dark(#0E1016, #050608);
+  --color-iphone-highlight: light-dark(rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.18));
   --color-iphone-button: light-dark(#7C8391, #3D4350);
   --color-iphone-speaker: light-dark(#242833, #1D2028);
-  --color-iphone-homebar: light-dark(rgba(244, 245, 247, 0.42), rgba(244, 245, 247, 0.34));
+  --color-iphone-homebar: light-dark(rgba(244, 245, 247, 0.44), rgba(244, 245, 247, 0.34));
   --gradient-iphone-titanium: light-dark(
     linear-gradient(145deg, #B5BCC9 0%, #868E9D 38%, #A4ACBA 72%, #6E7583 100%),
     linear-gradient(145deg, #4B5160 0%, #262A34 42%, #3D4352 76%, #1D2028 100%)
   );
 
-  /* Ambient tones */
-  --color-grid-line: light-dark(rgba(24, 28, 36, 0.045), rgba(244, 245, 247, 0.03));
-  --color-glow: light-dark(rgba(25, 95, 208, 0.11), rgba(91, 157, 255, 0.1));
-  --color-glow-secondary: light-dark(rgba(67, 56, 202, 0.08), rgba(142, 152, 255, 0.07));
-  --gradient-stage-blue: light-dark(
-    radial-gradient(circle at 50% 22%, rgba(25, 95, 208, 0.14), transparent 68%),
-    radial-gradient(circle at 50% 22%, rgba(91, 157, 255, 0.12), transparent 68%)
-  );
-  --gradient-resume: light-dark(
-    linear-gradient(135deg, #EDF2FA 0%, #E6EEF9 100%),
-    linear-gradient(135deg, #14161B 0%, #161A24 100%)
-  );
-  --gradient-tiktok: light-dark(
-    linear-gradient(135deg, #ECECF9 0%, #F1F3F7 100%),
-    linear-gradient(135deg, #161822 0%, #14161B 100%)
-  );
+  --color-grid-line: light-dark(rgba(27, 28, 34, 0.04), rgba(242, 244, 250, 0.03));
 
   /* Restrained shadows */
   --shadow-sm: light-dark(
-    0 1px 2px rgba(17, 19, 24, 0.05),
-    0 1px 2px rgba(0, 0, 0, 0.28)
+    0 2px 6px rgba(27, 28, 34, 0.05),
+    0 2px 6px rgba(0, 0, 0, 0.3)
   );
   --shadow-md: light-dark(
-    0 10px 28px rgba(17, 19, 24, 0.07),
-    0 14px 36px rgba(0, 0, 0, 0.44)
+    0 12px 32px rgba(27, 28, 34, 0.08),
+    0 14px 38px rgba(0, 0, 0, 0.46)
   );
   --shadow-lg: light-dark(
-    0 22px 54px rgba(17, 19, 24, 0.14),
-    0 26px 64px rgba(0, 0, 0, 0.65)
+    0 24px 56px rgba(27, 28, 34, 0.14),
+    0 26px 64px rgba(0, 0, 0, 0.68)
   );
   --shadow-device: light-dark(
-    0 22px 46px rgba(17, 19, 24, 0.16),
-    0 24px 56px rgba(0, 0, 0, 0.68)
+    0 22px 46px rgba(27, 28, 34, 0.17),
+    0 24px 56px rgba(0, 0, 0, 0.7)
+  );
+  --shadow-glow-accent: light-dark(
+    0 10px 26px rgba(33, 85, 205, 0.24),
+    0 10px 28px rgba(99, 164, 255, 0.22)
   );
 }
 
